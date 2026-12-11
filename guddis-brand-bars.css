@@ -1,0 +1,221 @@
+/* Shared header and footer logo. */
+.site-header.guddis-unified-nav .brand.guddis-brand-horizontal,
+.guddis-footer-redesign .guddis-footer-brand.guddis-brand-horizontal {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex: 0 0 auto !important;
+  gap: 12px !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 48px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+.site-header.guddis-unified-nav .guddis-brand-horizontal img.brand-mark,
+.guddis-footer-redesign .guddis-brand-horizontal img.brand-mark {
+  display: block !important;
+  width: 78px !important;
+  height: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  aspect-ratio: 487 / 261;
+  flex: 0 0 78px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  filter: none !important;
+}
+.site-header.guddis-unified-nav .guddis-brand-horizontal .brand-wordmark,
+.guddis-footer-redesign .guddis-brand-horizontal .brand-wordmark {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 5px !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+.site-header.guddis-unified-nav .guddis-brand-horizontal .brand-wordmark strong,
+.guddis-footer-redesign .guddis-brand-horizontal .brand-wordmark strong {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font: 800 31px/1 Arial, Helvetica, sans-serif !important;
+  font-style: normal !important;
+  letter-spacing: 1.5px !important;
+  color: #082c61 !important;
+}
+.site-header.guddis-unified-nav .guddis-brand-horizontal .brand-wordmark > span,
+.guddis-footer-redesign .guddis-brand-horizontal .brand-wordmark > span {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font: 700 8px/1.4 Arial, Helvetica, sans-serif !important;
+  letter-spacing: .55px !important;
+  color: #526171 !important;
+  white-space: nowrap !important;
+}
+
+/* A clean white navigation bar with comfortable, readable controls. */
+.site-header.guddis-unified-nav {
+  background: #fff !important;
+  border-bottom: 1px solid #e3e8ee !important;
+}
+.site-header.guddis-unified-nav .header-inner {
+  width: calc(100% - 72px) !important;
+  max-width: 1280px !important;
+  gap: 28px !important;
+}
+.site-header.guddis-unified-nav .desktop-nav { gap: 28px !important; }
+.site-header.guddis-unified-nav .desktop-nav a {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  padding-block: 12px !important;
+}
+.site-header.guddis-unified-nav .desktop-nav a::after {
+  bottom: 3px !important;
+  height: 2px !important;
+  background: #f28a17 !important;
+  border-radius: 2px !important;
+}
+.site-header.guddis-unified-nav .header-cta {
+  min-height: 46px !important;
+  padding: 12px 18px !important;
+  border: 1px solid #123356 !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+}
+.site-header.guddis-unified-nav .header-cta svg { display: block !important; }
+.site-header.guddis-unified-nav .menu-toggle {
+  width: 44px !important;
+  height: 44px !important;
+  padding: 10px !important;
+  margin: 0 !important;
+  border: 1px solid #e3e8ee !important;
+  border-radius: 6px !important;
+}
+
+/* Footer */
+footer.guddis-simple-footer.guddis-footer-redesign {
+  background: #102b46 !important;
+  border-top: 3px solid #f28a17 !important;
+}
+.guddis-footer-redesign .guddis-footer-shell {
+  width: min(calc(100% - 72px), 1280px);
+}
+.guddis-footer-redesign .guddis-footer-layout {
+  grid-template-columns: minmax(270px, 1.35fr) minmax(140px, .75fr) minmax(180px, 1fr) minmax(210px, 1fr);
+  column-gap: clamp(24px, 3vw, 44px);
+  padding-top: 5px;
+}
+/* Keep the original navy lettering readable on the dark footer. */
+.guddis-footer-redesign .guddis-footer-brand.guddis-brand-horizontal {
+  padding: 10px 14px !important;
+  background: #fff !important;
+  border-radius: 4px !important;
+}
+.guddis-footer-redesign .guddis-footer-topline {
+  padding-block: 26px 30px;
+  color: #c9d5e0 !important;
+  font-size: 9px;
+  letter-spacing: .14em;
+}
+.guddis-footer-redesign .guddis-footer-intro p { margin-top: 20px; }
+.guddis-footer-redesign .guddis-footer-brand:focus-visible {
+  outline: 2px solid #ffb568;
+  outline-offset: 7px;
+}
+.guddis-footer-redesign .guddis-footer-bottom { align-items: center; }
+
+@media (max-width: 1100px) {
+  .site-header.guddis-unified-nav .header-inner { gap: 20px !important; }
+  .site-header.guddis-unified-nav .desktop-nav { gap: 18px !important; }
+  .site-header.guddis-unified-nav .desktop-nav a { font-size: 12px !important; }
+  .site-header.guddis-unified-nav .header-cta { padding-inline: 14px !important; }
+  .guddis-footer-redesign .guddis-footer-layout {
+    grid-template-columns: minmax(270px, 1.15fr) minmax(210px, 1fr);
+    row-gap: 32px;
+  }
+}
+@media (max-width: 980px) {
+  .site-header.guddis-unified-nav .header-inner { width: calc(100% - 48px) !important; }
+  .site-header.guddis-unified-nav .menu-toggle { margin-left: 0 !important; }
+  .site-header.guddis-unified-nav .mobile-nav {
+    background: #fff !important;
+    border-bottom-color: #e3e8ee !important;
+  }
+}
+@media (max-width: 700px) {
+  .site-header.guddis-unified-nav .header-inner {
+    width: calc(100% - 36px) !important;
+    gap: 12px !important;
+  }
+  .site-header.guddis-unified-nav .guddis-brand-horizontal img.brand-mark,
+  .guddis-footer-redesign .guddis-brand-horizontal img.brand-mark {
+    width: 65px !important;
+    flex-basis: 65px !important;
+  }
+  .site-header.guddis-unified-nav .brand.guddis-brand-horizontal,
+  .guddis-footer-redesign .guddis-footer-brand.guddis-brand-horizontal { gap: 10px !important; }
+  .site-header.guddis-unified-nav .guddis-brand-horizontal .brand-wordmark strong,
+  .guddis-footer-redesign .guddis-brand-horizontal .brand-wordmark strong {
+    font-size: 27px !important;
+    letter-spacing: 1.1px !important;
+  }
+  .site-header.guddis-unified-nav .guddis-brand-horizontal .brand-wordmark > span,
+  .guddis-footer-redesign .guddis-brand-horizontal .brand-wordmark > span {
+    font-size: 7px !important;
+    letter-spacing: .35px !important;
+  }
+}
+@media (max-width: 650px) {
+  .guddis-footer-redesign .guddis-footer-shell { width: calc(100% - 40px); }
+  .guddis-footer-redesign .guddis-footer-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 20px;
+    row-gap: 28px;
+  }
+  .guddis-footer-redesign .guddis-footer-topline {
+    padding-block: 24px;
+    white-space: normal;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .guddis-footer-redesign .guddis-footer-topline-rule { display: none; }
+  .guddis-footer-redesign .guddis-footer-topline > span:last-child {
+    width: 100%;
+    color: #9eb2c7;
+    font-size: 8px;
+    letter-spacing: .1em;
+  }
+  .guddis-footer-redesign .guddis-footer-bottom {
+    gap: 15px;
+    align-items: flex-start;
+    padding-bottom: 88px;
+  }
+}
+@media (max-width: 600px) {
+  .site-header.guddis-unified-nav .header-cta { display: none !important; }
+  .site-header.guddis-unified-nav .menu-toggle { margin-left: auto !important; }
+}
+@media (max-width: 360px) {
+  .site-header.guddis-unified-nav .header-inner { width: calc(100% - 28px) !important; }
+}
+
+/* Footer-only white roof, with the original orange box. */
+.guddis-footer-redesign .guddis-footer-brand.guddis-brand-horizontal { background: transparent !important; }
+.guddis-footer-redesign .guddis-brand-horizontal .brand-wordmark strong { color: #fff !important; }
+.guddis-footer-redesign .guddis-brand-horizontal .brand-wordmark > span { color: #d6dce6 !important; }

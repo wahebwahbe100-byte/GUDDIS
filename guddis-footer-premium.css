@@ -1,0 +1,187 @@
+/* GUDDIS premium footer — November 2026.
+   Keeps the original logo in the header. The footer-specific logo is contrast-optimized
+   for navy and needs no white badge. */
+footer.guddis-simple-footer.guddis-footer-redesign {
+  background: radial-gradient(ellipse 45% 80% at 7% 10%, rgba(30,80,103,.38),transparent 90%),
+              linear-gradient(110deg,#041c41 0%,#031838 55%,#02122a 100%) !important;
+  border-top: 1px solid #d5903c !important;
+  color: #f2f4f2;
+}
+.guddis-footer-redesign .guddis-footer-shell {
+  width: min(calc(100% - 72px), 1240px);
+}
+.guddis-footer-redesign .guddis-footer-topline {
+  padding: 30px 0 34px;
+  gap: 20px;
+  color: #ebb169;
+  letter-spacing: .19em;
+  font-size: 9px;
+  font-weight: 600;
+}
+.guddis-footer-redesign .guddis-footer-topline-rule {
+  height: 1px;
+  background: linear-gradient(90deg,rgba(213,177,111,.4),rgba(213,177,111,.12));
+}
+.guddis-footer-redesign .guddis-footer-layout {
+  grid-template-columns: minmax(235px,1.38fr) minmax(140px,.77fr) minmax(160px,.95fr) minmax(210px,1.06fr);
+  column-gap: clamp(24px,3.6vw,64px);
+  padding-bottom: 50px;
+}
+.guddis-footer-redesign .guddis-footer-brand {
+  gap: 11px;
+  border-radius: 5px;
+  min-height: 74px;
+  max-width: max-content;
+  isolation: isolate;
+}
+/* No white block, frame, padding, or colored panel behind the mark */
+.guddis-footer-redesign .guddis-footer-brand img,
+.guddis-simple-footer .guddis-footer-brand img {
+  width: 94px !important;
+  height: 72px !important;
+  max-width: 94px !important;
+  flex: 0 0 94px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  object-fit: contain !important;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,.12)) !important;
+}
+.guddis-footer-redesign .guddis-footer-brand-text {
+  padding-left: 15px;
+  border-left: 1px solid rgba(218,181,110,.55);
+  gap: 7px;
+}
+.guddis-footer-redesign .guddis-footer-brand-text strong {
+  font-size: clamp(28px,2.2vw,32px);
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: .12em;
+  color: #fbf8f5;
+  line-height: 1;
+}
+.guddis-footer-redesign .guddis-footer-brand-text small {
+  color: #fcbf74;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: .18em;
+}
+.guddis-footer-redesign .guddis-footer-intro p {
+  max-width: 330px;
+  margin: 16px 0 15px;
+  color: #b9c5d6;
+  font-size: 13px;
+  line-height: 1.85;
+}
+.guddis-footer-redesign .guddis-footer-text-link {
+  color: #ffc988;
+  font-weight: 600;
+  font-size: 12px;
+  gap: 8px;
+  transition: color .24s ease;
+}
+.guddis-footer-redesign .guddis-footer-text-link:hover { color: #fff; }
+.guddis-footer-redesign .guddis-footer-column { gap: 12px; }
+.guddis-footer-redesign .guddis-footer-column h2,
+.guddis-footer-redesign .guddis-footer-contact h2 {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .09em !important;
+  color: #ffc277;
+  line-height: 1.5 !important;
+  margin: 6px 0 14px !important;
+}
+.guddis-footer-redesign .guddis-footer-links a {
+  color: #d6dce6;
+  font-size: 13px;
+  line-height: 1.65;
+  transition: color .24s ease, transform .24s ease;
+}
+.guddis-footer-redesign .guddis-footer-links a:hover {
+  color: #ffce92;
+  transform: translateX(3px);
+}
+.guddis-footer-redesign .guddis-footer-contact p {
+  color: #bbc6d7;
+  font-size: 13px;
+  line-height: 1.78;
+  margin-bottom: 20px;
+}
+.guddis-footer-redesign .guddis-footer-cta {
+  border: 1px solid #de8b25;
+  background: linear-gradient(135deg,#f8af55 0%,#da841c 100%);
+  color: #03152f !important;
+  border-radius: 5px;
+  min-height: 50px;
+  padding-inline: 17px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  transition: background .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.guddis-footer-redesign .guddis-footer-cta:hover {
+  background: linear-gradient(135deg,#ffc47b,#faa43b);
+  box-shadow: 0 7px 24px rgba(1,13,25,.21);
+  transform: translateY(-2px);
+}
+.guddis-footer-redesign .guddis-footer-bottom {
+  padding: 21px 0 26px;
+  border-top: 1px solid rgba(215,190,147,.2);
+  color: #9ba9be;
+}
+.guddis-footer-redesign .guddis-footer-legal a { color: #b8c3d3; }
+@media(max-width:1050px) {
+  .guddis-footer-redesign .guddis-footer-layout {
+    grid-template-columns: minmax(210px,1.15fr) minmax(170px,1fr);
+    row-gap: 32px;
+  }
+}
+@media(max-width:650px) {
+  .guddis-footer-redesign .guddis-footer-shell { width: calc(100% - 40px); }
+  .guddis-footer-redesign .guddis-footer-topline {
+    padding: 25px 0 27px; font-size: 9px; gap: 13px;
+  }
+  .guddis-footer-redesign .guddis-footer-layout {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    column-gap: 19px; row-gap: 28px;
+    padding-bottom: 31px;
+  }
+  .guddis-footer-redesign .guddis-footer-intro,
+  .guddis-footer-redesign .guddis-footer-contact { grid-column: 1/-1; }
+  .guddis-footer-redesign .guddis-footer-brand { gap: 9px; min-height: 63px; }
+  .guddis-footer-redesign .guddis-footer-brand img,
+  .guddis-simple-footer .guddis-footer-brand img {
+    width: 78px !important;
+    height: 60px !important;
+    max-width: 78px !important;
+    flex: 0 0 78px !important;
+    padding: 0 !important;
+  }
+  .guddis-footer-redesign .guddis-footer-brand-text { padding-left: 13px; gap: 5px; }
+  .guddis-footer-redesign .guddis-footer-brand-text strong { font-size: 28px; }
+  .guddis-footer-redesign .guddis-footer-brand-text small { font-size: 8px; }
+  .guddis-footer-redesign .guddis-footer-intro p { margin-top: 17px; }
+  .guddis-footer-redesign .guddis-footer-contact {
+    border-top: 1px solid rgba(216,184,119,.2);
+    padding-top: 22px;
+  }
+  .guddis-footer-redesign .guddis-footer-contact h2 { margin-top: 0 !important; }
+  .guddis-footer-redesign .guddis-footer-cta { max-width: 360px; }
+  .guddis-footer-redesign .guddis-footer-bottom {
+    padding: 19px 0 25px;
+    gap: 14px;
+  }
+}
+@media(max-width:360px) {
+  .guddis-footer-redesign .guddis-footer-brand img,
+  .guddis-simple-footer .guddis-footer-brand img {
+    width: 68px !important; max-width: 68px !important;
+    flex: 0 0 68px !important; height: 55px !important;
+  }
+  .guddis-footer-redesign .guddis-footer-brand-text strong { font-size: 25px; }
+  .guddis-footer-redesign .guddis-footer-brand-text small { font-size: 7px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .guddis-footer-redesign .guddis-footer-links a,
+  .guddis-footer-redesign .guddis-footer-cta { transition: none !important; transform: none !important; }
+}

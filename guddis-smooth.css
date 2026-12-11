@@ -1,0 +1,96 @@
+/* GUDDIS — motion matched to the provided BABIN BAU motion.css:
+   cubic-bezier(.22,1,.36,1), slight offset, row-by-row stagger, one reveal.
+   Pure progressive enhancement: without JS everything remains visible. */
+:root { --guddis-ease: cubic-bezier(.22, 1, .36, 1); }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+main section[id], main article[id] { scroll-margin-top: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.guddis-motion-prep .guddis-reveal {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0);
+    transition: none !important;
+  }
+  html.guddis-motion-prep .guddis-reveal-left { transform: translate3d(-32px, 12px, 0); }
+  html.guddis-motion-prep .guddis-reveal-right { transform: translate3d(32px, 12px, 0); }
+  html.guddis-motion-ready .guddis-reveal {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0);
+    transition-property: opacity, transform;
+    transition-duration: 1050ms, 1100ms;
+    transition-timing-function: var(--guddis-ease);
+    transition-delay: var(--guddis-reveal-delay, 0ms);
+    backface-visibility: hidden;
+  }
+  html.guddis-motion-ready .guddis-reveal-left { transform: translate3d(-32px, 12px, 0); }
+  html.guddis-motion-ready .guddis-reveal-right { transform: translate3d(32px, 12px, 0); }
+  html.guddis-motion-ready .guddis-reveal.is-revealed,
+  html.guddis-motion-ready .guddis-reveal-left.is-revealed,
+  html.guddis-motion-ready .guddis-reveal-right.is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  html.guddis-motion-ready .page-home .process-steps > li.guddis-reveal {
+    transition-duration: 1400ms, 1500ms;
+  }
+  /* Avoid a whole-page fade on the service overviews; animate content, not the document. */
+  body.service-detail-page { animation: none !important; }
+  /* Hover effects must still work after a reveal. */
+  @media (hover: hover) and (pointer: fine) {
+    html.guddis-motion-ready .service-card.guddis-reveal.is-revealed:hover,
+    html.guddis-motion-ready .object-card.guddis-reveal.is-revealed:hover {
+      transform: translate3d(0, -5px, 0);
+    }
+    html.guddis-motion-ready .longform-card.guddis-reveal.is-revealed:hover { transform: translate3d(0, -9px, 0); }
+    :where(.button,.text-link,.header-cta,.project-cta-button,.guddis-btn,.guddis-cta) {
+      transition-timing-function: var(--guddis-ease);
+    }
+  }
+  :where(.site-header, .guddis-index-sticky-header) {
+    transition: box-shadow 300ms var(--guddis-ease);
+  }
+  :where(.site-header, .guddis-index-sticky-header).guddis-has-scrolled {
+    box-shadow: 0 6px 19px rgb(0 25 38 / 9%);
+  }
+}
+:where(a,button,summary,input,textarea,select):focus-visible {
+  outline: 2px solid var(--gold, #bd8a3e);
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  html { scroll-padding-top: 84px; }
+  main section[id], main article[id] { scroll-margin-top: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    html.guddis-motion-prep .guddis-reveal-left { transform: translate3d(-10px, 8px, 0); }
+    html.guddis-motion-prep .guddis-reveal-right { transform: translate3d(10px, 8px, 0); }
+    html.guddis-motion-prep .guddis-reveal:not(.guddis-reveal-left):not(.guddis-reveal-right) { transform: translate3d(0, 22px, 0); }
+    html.guddis-motion-ready .guddis-reveal {
+      transition-duration: 820ms, 900ms;
+    }
+    html.guddis-motion-ready .guddis-reveal:not(.is-revealed) {
+      transform: translate3d(0, 22px, 0);
+    }
+    html.guddis-motion-ready .guddis-reveal-left:not(.is-revealed) {
+      transform: translate3d(-10px, 8px, 0);
+    }
+    html.guddis-motion-ready .guddis-reveal-right:not(.is-revealed) {
+      transform: translate3d(10px, 8px, 0);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .guddis-reveal, .guddis-reveal.is-revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media print {
+  .guddis-reveal { opacity: 1 !important; transform: none !important; animation: none !important; }
+}
+
+/* Keep hover effects after the reveal; never alter GIFs or sliders. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) { html.guddis-motion-ready .guddis-icon-card.guddis-reveal.is-revealed:hover { transform:translate3d(0,-4px,0); } }
+.site-header.guddis-has-scrolled { box-shadow:0 6px 19px rgb(0 25 38 / 9%) !important; }

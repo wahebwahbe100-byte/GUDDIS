@@ -1,0 +1,141 @@
+/* GUDDIS · responsive review preview section (home page only) */
+.page-home .guddis-reviews {
+  padding: clamp(74px, 7.5vw, 112px) 0 clamp(76px, 7.4vw, 108px);
+  background: linear-gradient(155deg,#f8fafc 0%,#edf2f6 100%);
+  border-top: 1px solid #dce4ec;
+  color: var(--navy);
+}
+.page-home .guddis-reviews-shell { max-width: 1280px; }
+.page-home .guddis-reviews-heading {
+  display: flex; justify-content: space-between; align-items: end; gap: 64px;
+  margin-bottom: 40px;
+}
+.page-home .guddis-reviews-heading-copy { flex: 1; }
+.page-home .guddis-reviews-kicker {
+  display: flex; align-items: center; gap: 13px; margin-bottom: 22px;
+  font: 700 10px/1.4 var(--sans); letter-spacing: 2.3px; color: #a44f08;
+}
+.page-home .guddis-reviews-kicker-line { width: 26px; height: 1px; background: #e87912; flex: none; }
+.page-home .guddis-reviews-heading h2 {
+  font: 400 clamp(43px, 4.8vw, 69px)/1.09 var(--serif);
+  letter-spacing: -1.9px;
+}
+.page-home .guddis-reviews-heading h2 em { color: #bf5c0c; }
+.page-home .guddis-reviews-heading-side { width: 310px; max-width: 36%; padding-bottom: 5px; }
+.page-home .guddis-reviews-heading-stars {
+  font: 28px/1.1 Georgia, serif; color: #e87912; letter-spacing: 5px;
+  margin-bottom: 17px; white-space: nowrap;
+}
+.page-home .guddis-reviews-heading-side p { color:#57636a; font-size:14px; line-height:1.8; }
+.page-home .guddis-reviews-viewport { overflow: hidden; width: 100%; }
+.page-home .guddis-reviews-track {
+  --review-gap: 19px;
+  display: flex; gap: var(--review-gap); align-items: stretch;
+  will-change: transform;
+}
+.page-home .guddis-reviews-track > .guddis-review-card {
+  flex: 0 0 calc((100% - 2 * var(--review-gap)) / 3);
+  min-width: 0;
+}
+.page-home .guddis-review-card {
+  display: flex; flex-direction: column; padding: 31px 30px 26px; min-height: 320px;
+  background: #ffffff; border: 1px solid #dbe3eb; border-radius: 3px;
+  box-shadow: 0 14px 34px rgba(5, 43, 61, .045);
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+@media (hover:hover) {
+  .page-home .guddis-review-card:hover { transform: translateY(-5px); border-color:#e5a56a; box-shadow:0 20px 42px rgba(5,43,61,.09); }
+}
+.page-home .guddis-review-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom: 27px; }
+.page-home .guddis-review-stars { color: #d56b0b; font: 22px/1 Georgia,serif; letter-spacing:3px; white-space:nowrap; }
+.page-home .guddis-review-category { font:700 10px/1.4 var(--sans); letter-spacing:1.8px; color:#a44f08; margin-bottom:13px; }
+.page-home .guddis-review-card blockquote {
+  margin: 0 0 29px; font: 400 clamp(17px, 1.4vw, 21px)/1.6 var(--serif);
+  letter-spacing:-.16px; color:#1d3745; flex:1;
+}
+.page-home .guddis-review-card-bottom { display:flex; align-items:center; gap:12px; border-top:1px solid #e8edf2; padding-top:19px; }
+.page-home .guddis-review-avatar {
+  display:flex; align-items:center; justify-content:center;
+  flex:0 0 38px; height:38px; background:#fff2e4; border:1px solid #f0d7ba;
+  border-radius:50%; color:#a44f08; font:400 18px var(--serif);
+}
+.page-home .guddis-review-card-bottom strong { display:block; font:700 11px/1.5 var(--sans); color:#233d4b; }
+.page-home .guddis-review-card-bottom small { display:block; font:400 11px/1.55 var(--sans); color:#69747a; }
+.page-home .guddis-review-quote { margin-left:auto; align-self:center; color:#e5ae79; font:50px/.5 var(--serif); transform:translateY(5px); }
+.page-home .guddis-reviews-disclaimer {
+  margin-top:22px; max-width:1000px; color:#687278;
+  font:400 11px/1.75 var(--sans); letter-spacing:.08px;
+}
+.page-home .guddis-reviews-disclaimer span { color:#bf5c0c; padding-right:5px; }
+@media (max-width:1080px) {
+  .page-home .guddis-reviews-heading {gap:30px;}
+  .page-home .guddis-review-card {padding:26px 22px 23px; min-height:325px;}
+  .page-home .guddis-reviews-track {--review-gap: 13px;}
+  .page-home .guddis-review-stars {font-size:20px;letter-spacing:2px;}
+}
+@media (max-width:800px) {
+  .page-home .guddis-reviews-heading {align-items:start; gap:20px;}
+  .page-home .guddis-reviews-heading-side {width:235px; max-width:40%;}
+  .page-home .guddis-reviews-track {--review-gap: 16px;}
+  .page-home .guddis-reviews-track > .guddis-review-card {flex-basis:calc((100% - var(--review-gap)) / 2);}
+  .page-home .guddis-review-card {min-height:285px;}
+}
+@media (max-width:700px) {
+  .page-home .guddis-reviews {padding:59px 0 66px;}
+  .page-home .guddis-reviews-heading {display:block;margin-bottom:28px;}
+  .page-home .guddis-reviews-kicker {font-size:9px;letter-spacing:1.65px;margin-bottom:16px;}
+  .page-home .guddis-reviews-heading h2 {font-size:clamp(40px,9vw,52px);letter-spacing:-1.2px;}
+  .page-home .guddis-reviews-heading-side {max-width:none;width:auto;margin-top:21px;padding:0;}
+  .page-home .guddis-reviews-heading-stars {font-size:23px;letter-spacing:4px;margin-bottom:8px;}
+  .page-home .guddis-reviews-heading-side p {font-size:13px;line-height:1.7;max-width:450px;}
+  /* Two reviews stay visible side by side on phones, down to 320px. */
+  .page-home .guddis-reviews-track {--review-gap:10px;}
+  .page-home .guddis-reviews-track > .guddis-review-card {flex-basis:calc((100% - var(--review-gap)) / 2);}
+  .page-home .guddis-review-card {min-height:0;padding:19px 13px 17px;overflow-wrap:break-word;}
+  .page-home .guddis-review-card-top {margin-bottom:13px;}
+  .page-home .guddis-review-stars {font-size:clamp(12px,3.5vw,17px);letter-spacing:1px;}
+  .page-home .guddis-review-category {font-size:8px;line-height:1.45;letter-spacing:.65px;margin-bottom:9px;}
+  .page-home .guddis-review-card blockquote {font-size:clamp(13px,3.55vw,16px);line-height:1.48;margin-bottom:18px;}
+  .page-home .guddis-review-card-bottom {gap:7px;padding-top:13px;min-width:0;}
+  .page-home .guddis-review-avatar {flex-basis:27px;height:27px;font-size:14px;}
+  .page-home .guddis-review-card-bottom span:nth-child(2) {min-width:0;overflow-wrap:anywhere;}
+  .page-home .guddis-review-card-bottom strong {font-size:9px;line-height:1.35;}
+  .page-home .guddis-review-card-bottom small {font-size:9px;line-height:1.35;}
+  .page-home .guddis-review-quote {display:none;}
+  .page-home .guddis-reviews-disclaimer {font-size:11px;margin-top:20px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .page-home .guddis-review-card {transition:none;}
+  .page-home .guddis-review-card:hover {transform:none;}
+}
+
+/* Review carousel controls – matching navy and gold palette. */
+.page-home .guddis-reviews-controls {
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+  margin-top:22px;
+}
+.page-home .guddis-reviews-controls-hint {
+  color:#637078; font:500 12px/1.5 var(--sans); letter-spacing:.12px;
+}
+.page-home .guddis-reviews-buttons {display:flex;gap:10px;flex:0 0 auto;}
+.page-home .guddis-reviews-arrow {
+  display:inline-flex;align-items:center;justify-content:center;
+  width:49px;height:45px;padding:0;border:1px solid #cad6e1;
+  border-radius:6px;background:#ffffff;color:#123356;cursor:pointer;
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+}
+.page-home .guddis-reviews-arrow svg {height:21px;width:21px;}
+.page-home .guddis-reviews-arrow:hover {background:#123356;color:#ffc37f;border-color:#123356;transform:translateY(-2px);}
+.page-home .guddis-reviews-arrow:focus-visible {outline:3px solid #e87912;outline-offset:3px;}
+@media(max-width:700px) {
+  .page-home .guddis-reviews-controls {margin-top:17px;gap:10px;}
+  .page-home .guddis-reviews-controls-hint {font-size:11px;max-width:180px;}
+  .page-home .guddis-reviews-arrow {width:46px;height:43px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .page-home .guddis-reviews-track {will-change:auto;transition:none!important;}
+  .page-home .guddis-reviews-arrow {transition:none;}
+  .page-home .guddis-reviews-arrow:hover {transform:none;}
+}
+
+.page-home .guddis-review-card{min-height:265px;border-radius:10px}.page-home .guddis-review-card blockquote{margin-bottom:20px}.page-home .guddis-reviews-disclaimer{font-size:13px}.page-home .guddis-review-submit{display:inline-flex;align-items:center;color:#123356;font-weight:700;text-decoration:underline;text-underline-offset:4px;margin-top:12px}.page-home .guddis-reviews-heading-stars,.page-home .guddis-review-stars{letter-spacing:3px}.page-home .guddis-reviews-viewport{padding:5px 0 8px}.page-home .guddis-review-card-bottom small{font-size:11px}@media(max-width:700px){.page-home .guddis-review-card{min-height:0}.page-home .guddis-review-card-bottom small{font-size:10px}}
