@@ -196,7 +196,7 @@
 .sv-faq details:last-child {border-bottom:1px solid var(--rule)}
 /* Studentenumzüge – die Tipps funktionieren auch ohne JavaScript. */
 .sv-wg {--inset:clamp(18px,1.9vw,28px)}
-.floating-contact.over-wg-guide:not(:focus) {visibility:hidden}
+@media (max-width: 1389px) { .sv-wg { padding-right: 44px; } }
 .sv-wg h2 {margin-bottom:20px}
 .sv-wg h2 span {color:var(--accent)}
 .sv-wg-tips {
