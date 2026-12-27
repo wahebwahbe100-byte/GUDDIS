@@ -56,11 +56,40 @@
   }
   menu.append(actions);
 
+  // Keep the native scrollbar in place. Only the panel may consume scroll gestures.
+  let touchY = 0;
+  function rememberTouch(event) {
+    touchY = event.touches[0].clientY;
+  }
+  function canScroll(target, delta) {
+    if (!menu.contains(target) || !delta) return false;
+    const limit = menu.scrollHeight - menu.clientHeight;
+    return limit > 0 && (delta < 0 ? menu.scrollTop > 0 : menu.scrollTop < limit - 0.5);
+  }
+  function containScroll(event) {
+    if (event.ctrlKey || !event.cancelable) return;
+    let delta = event.deltaY;
+    if (event.touches) {
+      if (event.touches.length !== 1) return;
+      const currentY = event.touches[0].clientY;
+      delta = touchY - currentY;
+      touchY = currentY;
+    }
+    if (!canScroll(event.target, delta)) event.preventDefault();
+  }
+
   let inactive = [];
   function setOpen(open, restoreFocus = false) {
     if (open === !menu.hidden || (open && !mobile.matches)) return;
     if (open) {
       inactive = [...document.querySelectorAll('body > :is(main, footer, .skip-link, .floating-contact):not([inert])')];
+      header.addEventListener('touchstart', rememberTouch, {passive: true});
+      header.addEventListener('touchmove', containScroll, {passive: false});
+      header.addEventListener('wheel', containScroll, {passive: false});
+    } else {
+      header.removeEventListener('touchstart', rememberTouch);
+      header.removeEventListener('touchmove', containScroll);
+      header.removeEventListener('wheel', containScroll);
     }
     for (const element of inactive) element.inert = open;
     if (!open) inactive = [];
@@ -69,7 +98,7 @@
     toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
     menu.hidden = !open;
     if (open) menu.scrollTop = 0;
-    if (open || restoreFocus) toggle.focus({preventScroll: true});
+    if (restoreFocus) toggle.focus({preventScroll: true});
   }
 
   toggle.addEventListener('click', () => setOpen(menu.hidden));
@@ -82,7 +111,12 @@
     if (event.key === 'Escape') {
       event.preventDefault();
       setOpen(false, true);
+      return;
     }
+    if (event.ctrlKey || event.metaKey || event.altKey || (event.key === ' ' && event.target === toggle)) return;
+    const up = ['ArrowUp', 'PageUp', 'Home'].includes(event.key) || (event.key === ' ' && event.shiftKey);
+    const down = ['ArrowDown', 'PageDown', 'End', ' '].includes(event.key);
+    if ((up || down) && !canScroll(event.target, up ? -1 : 1)) event.preventDefault();
   });
   const reset = () => setOpen(false);
   if (mobile.addEventListener) mobile.addEventListener('change', reset);
