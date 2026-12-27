@@ -1,6 +1,95 @@
 'use strict';
-const toggle=document.querySelector('.menu-toggle'), menu=document.querySelector('#mobile-nav');
-if(toggle&&menu){const setMenu=(open)=>{toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen');menu.hidden=!open;};toggle.addEventListener('click',()=>setMenu(menu.hidden));menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});window.matchMedia('(min-width: 981px)').addEventListener('change',()=>setMenu(false));}
+/* Enhance the existing links. All destinations stay relative to the current page. */
+(() => {
+  const header = document.querySelector('.site-header.guddis-unified-nav');
+  const toggle = header?.querySelector('.menu-toggle');
+  const menu = header?.querySelector('#mobile-nav');
+  if (!toggle || !menu) return;
+
+  const mobile = window.matchMedia('(max-width: 980px)');
+  const root = document.documentElement;
+  const shade = document.createElement('div');
+  shade.className = 'gd-menu-shade';
+  shade.setAttribute('aria-hidden', 'true');
+  menu.before(shade);
+
+  const icons = {
+    'index.html': '<path d="M2 10.5 12 2.8l10 7.7M4.6 9v10.5A1.5 1.5 0 0 0 6.1 21h11.8a1.5 1.5 0 0 0 1.5-1.5V9"/><path class="gd-accent" d="M9.6 20v-6.7h4.8V20"/>',
+    'umzug.html': '<path d="M3 9V5h11v12H9m-4.9 0H3v-2m11-7h4l4 4.7V17h-1.6m-4.7 0H14m3-6.5V13h4.6"/><circle cx="6.5" cy="17.5" r="2.3"/><circle cx="18" cy="17.5" r="2.3"/><path class="gd-accent" d="M1.5 9.5h8M3 13h4.5"/>',
+    'entruempelung.html': '<path d="m2 8.5 8.5-4 8.5 4-8.5 4L2 8.5Zm0 0V18l8.5 4L19 18V8.5M10.5 12.5V22M6.3 6.5l8.4 4"/><path class="gd-accent" d="M19.2 1v5M16.7 3.5h5"/>',
+    'kontakt.html': '<path d="M8.2 19 3 21l1.5-5A8 8 0 0 1 3 11.4C3 6.7 7 3 12.1 3S21 6.7 21 11.4s-4 8.2-8.9 8.2c-1.4 0-2.7-.2-3.9-.6Z"/><path class="gd-accent" d="M8 9.5h8M8 13h5"/>',
+    phone: '<path d="M5 3h3l2 5-2 2c1.4 2.6 3.4 4.6 6 6l2-2 5 2v3a2 2 0 0 1-2.2 2A17.8 17.8 0 0 1 3 5.2 2 2 0 0 1 5 3Z"/>',
+    arrow: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
+    next: '<path d="m9 6 6 6-6 6"/>'
+  };
+  const icon = name => '<svg class="gd-menu-icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + icons[name] + '</svg>';
+
+  for (const link of menu.querySelectorAll('a')) {
+    const file = link.getAttribute('href').split('/').pop();
+    if (Object.prototype.hasOwnProperty.call(icons, file)) link.insertAdjacentHTML('afterbegin', icon(file));
+    link.insertAdjacentHTML('beforeend', icon('next'));
+  }
+
+  const actions = document.createElement('div');
+  actions.className = 'gd-menu-actions';
+  const quote = header.querySelector('.header-cta');
+  const phone = document.querySelector('footer a[href^="tel:"]');
+  if (quote) {
+    const link = document.createElement('a');
+    link.className = 'gd-menu-quote';
+    // Jump to the form without losing a preselected service or reloading a filled form.
+    const dest = quote.getAttribute('href');
+    if (document.getElementById('inquiry')) link.href = '#inquiry';
+    else link.href = /(?:^|\/)kontakt\.html(?:\?[^#]*)?$/.test(dest) ? dest + '#inquiry' : dest;
+    link.textContent = quote.textContent.trim();
+    link.insertAdjacentHTML('beforeend', icon('arrow'));
+    actions.append(link);
+  }
+  if (phone) {
+    const link = document.createElement('a');
+    link.className = 'gd-menu-call';
+    link.href = phone.getAttribute('href');
+    link.textContent = phone.textContent.trim();
+    link.setAttribute('aria-label', 'Anrufen: ' + link.textContent);
+    link.insertAdjacentHTML('afterbegin', icon('phone'));
+    actions.append(link);
+  }
+  menu.append(actions);
+
+  let inactive = [];
+  function setOpen(open, restoreFocus = false) {
+    if (open === !menu.hidden || (open && !mobile.matches)) return;
+    if (open) {
+      inactive = [...document.querySelectorAll('body > :is(main, footer, .skip-link, .floating-contact):not([inert])')];
+    }
+    for (const element of inactive) element.inert = open;
+    if (!open) inactive = [];
+    root.classList.toggle('gd-menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    menu.hidden = !open;
+    if (open) menu.scrollTop = 0;
+    if (open || restoreFocus) toggle.focus({preventScroll: true});
+  }
+
+  toggle.addEventListener('click', () => setOpen(menu.hidden));
+  shade.addEventListener('click', () => setOpen(false, true));
+  header.addEventListener('click', event => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (menu.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setOpen(false, true);
+    }
+  });
+  const reset = () => setOpen(false);
+  if (mobile.addEventListener) mobile.addEventListener('change', reset);
+  else mobile.addListener(reset);
+  window.addEventListener('pagehide', reset);
+})();
+
 document.querySelectorAll('[data-current-year]').forEach(n=>n.textContent=new Date().getFullYear());
 // Both forms use the same FormSubmit endpoint and wait for an explicit acknowledgement.
 async function sendGuddisRequest(sourceForm, data) {
