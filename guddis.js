@@ -44,6 +44,31 @@
     link.textContent = quote.textContent.trim();
     link.insertAdjacentHTML('beforeend', icon('arrow'));
     actions.append(link);
+
+    // Keep the original WhatsApp number and the service-specific form links.
+    const chat = document.querySelector('body > a.floating-contact');
+    if (chat) {
+      const bar = document.createElement('nav');
+      bar.className = 'gd-contact-bar';
+      bar.setAttribute('aria-label', 'Schnellkontakt');
+      const request = document.createElement('a');
+      const moving = document.querySelector('main.guddis-transport a.gd-request[href*="kontakt.html?"]');
+      request.href = moving ? moving.getAttribute('href') + '#inquiry' : link.getAttribute('href');
+      request.innerHTML = '<svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6.1a1.7 1.7 0 0 0 2 0L21 6"/></svg>Anfrage';
+      chat.className = 'gd-contact-chat';
+      chat.append('WhatsApp');
+      bar.append(request, chat);
+      header.after(bar);
+
+      // Keep the form's own navigation and submit controls unobstructed.
+      const controls = document.querySelector('#inquiry .checkbox-label, #angebot .quote-actions');
+      if (controls && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          bar.classList.toggle('gd-form-controls-visible', entries[entries.length - 1].isIntersecting);
+        });
+        observer.observe(controls);
+      }
+    }
   }
   if (phone) {
     const link = document.createElement('a');
@@ -82,7 +107,7 @@
   function setOpen(open, restoreFocus = false) {
     if (open === !menu.hidden || (open && !mobile.matches)) return;
     if (open) {
-      inactive = [...document.querySelectorAll('body > :is(main, footer, .skip-link, .floating-contact):not([inert])')];
+      inactive = [...document.querySelectorAll('body > :is(main, footer, .skip-link, .gd-contact-bar, .floating-contact):not([inert])')];
       header.addEventListener('touchstart', rememberTouch, {passive: true});
       header.addEventListener('touchmove', containScroll, {passive: false});
       header.addEventListener('wheel', containScroll, {passive: false});
